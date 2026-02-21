@@ -13,9 +13,9 @@ const app=express();
 const PORT=8001
 
 //Middlewares
+app.use(cookieParser())
 app.use(express.json())
 app.use(express.urlencoded({extended:false}))
-app.use(cookieParser())
 app.set('view engine','ejs')
 app.set('views',path.resolve('./views'))
 //MongoDB connect
@@ -29,7 +29,7 @@ app.use('/url',restrictUserWithLoggedIn ,urlRoute)
 app.use('/user',userRoute)
 
 //SSR
-app.use('/',checkAuth,staticRoute)
+app.use('/',staticRoute)
 
 app.get('/:shortId', async (req, res) => {
     const shortId = req.params.shortId 

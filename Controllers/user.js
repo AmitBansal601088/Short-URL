@@ -17,13 +17,12 @@ async function handleUserLogin(req,res){
     if(!user) return res.render('login',{
         error:"Enter Correct Email or Password"
     })
-
-    const sessionId=uuidv4();
-    setUser(sessionId,user)  
-    res.cookie('uId',sessionId)
+    const token=setUser({
+        _id: user._id,
+        email: user.email
+    })  
+    res.cookie('uid',token)
     console.log("User:", user)
-    console.log("SessionId:", sessionId)
-
     return res.redirect('/')   //After signing up return user to home page for login
 }
 module.exports={

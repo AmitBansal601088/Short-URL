@@ -1,12 +1,20 @@
-const sessionIdToUserMap=new Map()
-
-function setUser(id,user){
-    sessionIdToUserMap.set(id,user)
+const jwt=require('jsonwebtoken')
+const secretKey="amit123"
+function setUser(user){
+    return jwt.sign(user,secretKey)
 }
 
-function getUser(id){
-    return sessionIdToUserMap.get(id)
-}
+function getUser(token){
+
+    if(!token) return null
+
+    try{
+        return jwt.verify(token,secretKey)
+    }
+    catch(err){
+        return null
+    }
+} 
 
 module.exports={
     setUser,
